@@ -1,0 +1,198 @@
+:root {
+    /* Primary */
+    --linear-gradient: linear-gradient(
+        135deg,
+        rgba(162, 166, 241, 1) 0%,
+        rgba(105, 109, 221, 1) 100%
+    );
+    --purple: hsl(238, 63%, 64%);
+
+    /* Neutral */
+    --blue50: hsl(240, 78%, 98%);
+    --gray650: hsl(233, 13%, 49%);
+    --gray700: hsl(232, 13%, 33%);
+    --white: hsl(0, 0%, 100%);
+}
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-weight: 700;
+}
+body {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 65px;
+    min-height: 100vh;
+    padding: 50px 20px;
+    position: relative;
+    font-family: "Montserrat", sans-serif;
+    background-color: var(--blue50);
+}
+.top {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: -1;
+}
+.bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+}
+header {
+    display: grid;
+    gap: 30px;
+    justify-items: center;
+
+    & > h1 {
+        color: var(--gray700);
+    }
+
+    & > div {
+        display: flex;
+        gap: 20px;
+        color: var(--gray650);
+
+        & > label {
+            background: var(--linear-gradient);
+            width: 40px;
+            height: 20px;
+            padding: 3px;
+            border-radius: 20px;
+            cursor: pointer;
+
+            & > input {
+                display: none;
+            }
+
+            & > .thumb {
+                width: 14px;
+                height: 14px;
+                border-radius: 50%;
+                background-color: var(--blue50);
+                transition: transform 0.2s;
+            }
+
+            input:checked + .thumb {
+                transform: translateX(20px);
+            }
+        }
+    }
+}
+
+main {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    align-items: center;
+
+    & > .card,
+    & > .card-professional {
+        padding: 30px;
+        flex: 1 1 auto;
+        display: grid;
+        align-content: space-between;
+        text-align: center;
+        background-color: var(--white);
+
+        & > h1 {
+            font-size: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            & > span {
+                font-size: 50px;
+            }
+        }
+
+        & > .details {
+            & > :first-child {
+                border-top: 1px solid var(--gray650);
+            }
+
+            & > p {
+                padding: 20px 0;
+                border-bottom: 1px solid var(--gray650);
+            }
+        }
+
+        & > button {
+            width: 100%;
+            height: 50px;
+            font-size: 1rem;
+            border: none;
+            outline: none;
+            border-radius: 10px;
+        }
+    }
+
+    & > .card {
+        height: 455px;
+        color: var(--gray650);
+
+        & > h1 {
+            color: var(--gray700);
+        }
+
+        & > button {
+            color: var(--blue50);
+            background: var(--linear-gradient);
+
+            &:hover {
+                cursor: pointer;
+                color: var(--purple);
+                border: 1px solid var(--purple);
+                background: none;
+            }
+        }
+    }
+
+    & > .card-professional {
+        height: 510px;
+        border-radius: 20px;
+        color: var(--white);
+        background: var(--linear-gradient);
+
+        & > button {
+            color: var(--purple);
+            background-color: var(--white);
+
+            &:hover {
+                cursor: pointer;
+                color: var(--white);
+                border: 1px solid var(--white);
+                background: none;
+            }
+        }
+    }
+
+    & > :first-child {
+        border-radius: 20px 0 0 20px;
+    }
+
+    & > :last-child {
+        border-radius: 0 20px 20px 0;
+    }
+}
+
+@media screen and (max-width: 830px) {
+    main {
+        max-width: 450px;
+        display: grid;
+        gap: 30px;
+
+        & > .card {
+            border-radius: 20px;
+        }
+
+        & > .card,
+        & > .card-professional {
+            height: 500px;
+        }
+    }
+}
